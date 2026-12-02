@@ -35,10 +35,18 @@ few deliberate adaptations are in [`design-system/IMPLEMENTATION.md`](design-sys
   the site: the **© symbol in the footer's copyright line is a secret button** that opens it (it looks like
   plain text). This only hides the entry point; anyone with the URL can still open the page, so a live version
   needs a login. Features: overview stats (students, fees collected and pending, students with fees remaining, fully paid,
-  collection rate), add students, collect fees, recent payments, search and filters, and a **"Send fee
-  reminder"** button. Data is saved in the browser (localStorage) and starts with sample students. Reminders to
-  sample students are simulated; for students you add, "Remind" opens WhatsApp with the message ready. A live
-  version needs a backend, an admin login and an SMS/WhatsApp provider.
+  collection rate), add students, collect fees, recent payments, pending fees by course, search and filters, and a
+  **"Send fee reminder"** button. Data is saved in the browser (localStorage) and starts with sample students.
+  Reminders to sample students are simulated; for students you add, "Remind" opens WhatsApp with the message
+  ready. A live version needs a backend, an admin login and an SMS/WhatsApp provider.
+  - **Design:** unlike the monochrome website, the dashboard is an app-style UI with soft, purposeful colour.
+    Indigo is used for actions, a blue-to-violet gradient for the headline "Fees collected" card, and emerald /
+    amber / rose for paid / part-paid / unpaid. Status always comes with an icon and a label, never colour alone.
+    The palette lives in the `--color-adm-*` tokens and the `.adm-*` components in `src/css/input.css`.
+  - **Mobile first:** on phones there is a bottom tab bar (Overview, Students, a central **+** button to add a
+    student, Payments, Remind), student cards with large Collect / Remind buttons, and forms that slide up as
+    bottom sheets. Touch targets are at least 44px and inputs use 16px text so iOS doesn't zoom. Tablets get a
+    two-column card grid, and a full table appears from 1280px.
 - **Accessible & responsive:** semantic landmarks, skip link, visible focus outlines, keyboard tabs and menu
   (focus trap and Esc), labelled form with inline validation, `prefers-reduced-motion` support (static 3D frame,
   no motion) and content visible without JavaScript. Tested at 360–1440px with no horizontal scroll.

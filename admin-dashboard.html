@@ -2,211 +2,335 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Admin dashboard — Kailas Giri Driving School (demo)</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#F5F6FA">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/admin.js"></script>
 </head>
 
-<body>
-  <a href="#main" class="pill pill-outline sr-only z-[200] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+<body class="adm">
+  <!-- Icon sprite (Lucide, 24px grid, 2px stroke) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  </svg>
 
-  <header class="page flex items-center justify-between gap-[23px] py-[19px]">
-    <a href="index.html" class="font-bold">KAILAS GIRI <span class="font-normal">&middot; Admin</span></a>
-    <p class="hidden md:block" data-today></p>
-    <a href="index.html" class="u-link">View website</a>
-  </header>
+  <a href="#main" class="adm-btn adm-btn-primary sr-only z-[200] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
 
-  <main id="main" class="page pb-[96px]">
-    <div class="label-row"><span>Dashboard</span><span>Demo &middot; sample data</span></div>
-
-    <div class="mt-[58px] flex flex-wrap items-end justify-between gap-[23px]">
-      <div>
-        <h1 class="text-heading-lg font-bold">Students &amp; fees</h1>
-        <p class="mt-[8px] max-w-[520px]">Add students, record fee payments and remind anyone whose fees are remaining.</p>
-      </div>
-      <div class="flex flex-wrap gap-[8px]">
-        <button type="button" class="pill pill-outline" data-open-add>+ Add student</button>
-        <button type="button" class="pill pill-outline" data-open-remind-all><span class="dot" aria-hidden="true"></span><span>Send fee reminder (<span data-pending-count>0</span>)</span></button>
+  <!-- Top app bar -->
+  <header class="adm-topbar sticky top-0 z-30">
+    <div class="adm-wrap flex h-16 items-center justify-between gap-3">
+      <a href="index.html" class="flex min-w-0 items-center gap-3 rounded-xl" aria-label="Kailas Giri Driving School — back to website">
+        <span class="adm-logo" aria-hidden="true">K</span>
+        <span class="min-w-0 leading-tight">
+          <span class="block truncate text-[15px] font-bold">Kailas Giri</span>
+          <span class="block text-[13px] text-adm-muted">Admin dashboard</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <span class="adm-demo hidden sm:inline-flex">Demo</span>
+        <a href="index.html" class="adm-btn adm-btn-ghost hidden md:inline-flex"><svg class="adm-ico" aria-hidden="true"><use href="#i-external"/></svg>View website</a>
+        <button type="button" class="adm-icon-btn relative" aria-label="Send fee reminders" data-open-remind>
+          <svg class="adm-ico" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="adm-count" data-pending-badge>0</span>
+        </button>
+        <span class="adm-avatar" aria-hidden="true">A</span>
       </div>
     </div>
+  </header>
 
-    <!-- Overview -->
-    <section class="mt-[58px] grid grid-cols-2 gap-[12px] sm:gap-[23px] lg:grid-cols-3" aria-label="Overview">
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Total students</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="students">0</p>
-        <p class="mt-[4px]" data-sub="students"></p>
-      </div>
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Fees collected</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="collected">₹0</p>
-        <p class="mt-[4px]" data-sub="collected"></p>
-      </div>
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Fees pending</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="pending">₹0</p>
-        <p class="mt-[4px]" data-sub="pending"></p>
-      </div>
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Students with fees remaining</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="pendingStudents">0</p>
-        <p class="mt-[4px]" data-sub="pendingStudents"></p>
-      </div>
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Fully paid</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="paid">0</p>
-        <p class="mt-[4px]" data-sub="paid"></p>
-      </div>
-      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
-        <p>Collection rate</p>
-        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="rate">0%</p>
-        <div class="meter mt-[12px]" role="presentation"><span data-meter style="width: 0%"></span></div>
-      </div>
-    </section>
-
-    <!-- Students -->
-    <section class="mt-[96px]" aria-labelledby="students-title">
-      <div class="label-row"><h2 id="students-title" class="font-normal">Students</h2><span data-showing></span></div>
-
-      <div class="mt-[23px] flex flex-wrap items-end justify-between gap-[23px]">
-        <div class="w-full max-w-[360px]">
-          <label for="search" class="sr-only">Search students by name or phone</label>
-          <input id="search" type="search" class="field" placeholder="Search name or phone" autocomplete="off" data-search>
+  <main id="main" class="adm-wrap pb-[124px] pt-5 md:pb-12 md:pt-8">
+    <!-- ===================== Overview ===================== -->
+    <section id="overview" class="scroll-mt-24" aria-labelledby="greeting">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-[14px] text-adm-muted" data-today></p>
+          <h1 id="greeting" class="mt-1 text-[26px] font-bold leading-tight tracking-tight sm:text-[32px]"><span data-greeting>Hello</span>, Admin</h1>
         </div>
-        <div class="flex flex-wrap gap-[8px]" role="group" aria-label="Filter by fee status">
-          <button type="button" class="pill pill-toggle" aria-pressed="true" data-filter="all"><span class="dot" aria-hidden="true"></span>All</button>
-          <button type="button" class="pill pill-toggle" aria-pressed="false" data-filter="pending"><span class="dot" aria-hidden="true"></span>Fees remaining</button>
-          <button type="button" class="pill pill-toggle" aria-pressed="false" data-filter="paid"><span class="dot" aria-hidden="true"></span>Paid</button>
+        <div class="hidden gap-2 md:flex">
+          <button type="button" class="adm-btn adm-btn-secondary" data-open-remind><svg class="adm-ico text-amber-600" aria-hidden="true"><use href="#i-bell"/></svg>Send fee reminder</button>
+          <button type="button" class="adm-btn adm-btn-primary" data-open-add><svg class="adm-ico" aria-hidden="true"><use href="#i-user-plus"/></svg>Add student</button>
         </div>
       </div>
 
-      <div class="mt-[23px] overflow-x-auto">
-        <table class="data-table min-w-[880px]">
-          <caption class="sr-only">Students and fee status</caption>
-          <thead>
-            <tr>
-              <th scope="col">Student</th>
-              <th scope="col">Course</th>
-              <th scope="col">Branch</th>
-              <th scope="col" class="num">Total fee</th>
-              <th scope="col" class="num">Paid</th>
-              <th scope="col" class="num">Remaining</th>
-              <th scope="col">Status</th>
-              <th scope="col"><span class="sr-only">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody data-rows></tbody>
-        </table>
+      <div class="mt-5 grid gap-3 sm:gap-4 lg:grid-cols-12">
+        <!-- Hero: fees collected + collection meter -->
+        <article class="adm-hero flex flex-col lg:col-span-5" aria-label="Fee collection summary">
+          <div class="relative flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[14px] text-white/85">Fees collected</p>
+              <p class="mt-1 text-[40px] font-bold leading-none tracking-tight tabular-nums sm:text-[48px]" data-stat="collected">₹0</p>
+            </div>
+            <span class="adm-hero-chip"><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-trend"/></svg><span data-stat="rate">0%</span></span>
+          </div>
+          <div class="relative mt-6 lg:mt-auto lg:pt-6">
+            <div class="flex items-center justify-between text-[14px] text-white/90">
+              <span>Collection rate</span>
+              <span data-stat="billed">of ₹0 billed</span>
+            </div>
+            <div class="adm-hero-meter mt-2" role="meter" aria-label="Collection rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-meter>
+              <span data-meter-fill style="width: 0%"></span>
+            </div>
+          </div>
+          <div class="relative mt-5 grid grid-cols-2 gap-3">
+            <div class="adm-hero-sub">
+              <p class="text-[13px] text-white/80">Still to collect</p>
+              <p class="mt-0.5 text-[18px] font-bold tabular-nums" data-stat="pending">₹0</p>
+            </div>
+            <div class="adm-hero-sub">
+              <p class="text-[13px] text-white/80">Last 30 days</p>
+              <p class="mt-0.5 text-[18px] font-bold tabular-nums" data-stat="month">₹0</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- KPI tiles -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
+          <article class="adm-card adm-kpi">
+            <span class="adm-kpi-ico tone-indigo" aria-hidden="true"><svg class="adm-ico"><use href="#i-users"/></svg></span>
+            <p class="mt-3 text-[14px] text-adm-muted">Total students</p>
+            <p class="text-[28px] font-bold leading-tight tabular-nums" data-stat="students">0</p>
+            <p class="text-[13px] text-adm-muted" data-sub="students"></p>
+          </article>
+          <article class="adm-card adm-kpi">
+            <span class="adm-kpi-ico tone-amber" aria-hidden="true"><svg class="adm-ico"><use href="#i-clock"/></svg></span>
+            <p class="mt-3 text-[14px] text-adm-muted">Fees remaining</p>
+            <p class="text-[28px] font-bold leading-tight tabular-nums" data-stat="pendingStudents">0</p>
+            <p class="text-[13px] text-adm-muted" data-sub="pendingStudents"></p>
+          </article>
+          <article class="adm-card adm-kpi">
+            <span class="adm-kpi-ico tone-rose" aria-hidden="true"><svg class="adm-ico"><use href="#i-alert"/></svg></span>
+            <p class="mt-3 text-[14px] text-adm-muted">Not paid yet</p>
+            <p class="text-[28px] font-bold leading-tight tabular-nums" data-stat="unpaid">0</p>
+            <p class="text-[13px] text-adm-muted" data-sub="unpaid"></p>
+          </article>
+          <article class="adm-card adm-kpi">
+            <span class="adm-kpi-ico tone-emerald" aria-hidden="true"><svg class="adm-ico"><use href="#i-check"/></svg></span>
+            <p class="mt-3 text-[14px] text-adm-muted">Fully paid</p>
+            <p class="text-[28px] font-bold leading-tight tabular-nums" data-stat="paid">0</p>
+            <p class="text-[13px] text-adm-muted" data-sub="paid"></p>
+          </article>
+        </div>
       </div>
-      <p class="mt-[23px] hidden" data-empty>No students match this search.</p>
-      <p class="mt-[23px] max-w-[720px]">Demo: reminders to the sample students are simulated. For students you add yourself, &ldquo;Remind&rdquo; opens WhatsApp with the message ready to send.</p>
+
+      <!-- Reminder banner -->
+      <div class="adm-banner mt-3 sm:mt-4" data-banner>
+        <div class="flex items-center gap-3">
+          <span class="adm-kpi-ico tone-amber shrink-0" aria-hidden="true"><svg class="adm-ico"><use href="#i-bell"/></svg></span>
+          <div class="min-w-0">
+            <p class="font-semibold" data-banner-title>Fees remaining</p>
+            <p class="text-[14px] text-adm-muted" data-banner-sub></p>
+          </div>
+        </div>
+        <button type="button" class="adm-btn adm-btn-dark w-full sm:w-auto" data-open-remind><svg class="adm-ico" aria-hidden="true"><use href="#i-send"/></svg>Send fee reminder</button>
+      </div>
     </section>
 
-    <!-- Recent payments -->
-    <section class="mt-[96px]" aria-labelledby="payments-title">
-      <div class="label-row"><h2 id="payments-title" class="font-normal">Recent payments</h2><button type="button" class="u-link" data-reset>Reset demo data</button></div>
-      <ul class="mt-[12px]" data-payments></ul>
-    </section>
+    <div class="mt-6 grid gap-6">
+      <!-- ===================== Students ===================== -->
+      <section id="students" class="adm-card scroll-mt-24 overflow-hidden" aria-labelledby="students-title">
+        <div class="p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="students-title" class="text-[18px] font-bold">Students</h2>
+            <button type="button" class="adm-btn adm-btn-secondary adm-btn-sm md:hidden" data-open-add><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-plus"/></svg>Add</button>
+          </div>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div class="adm-search sm:max-w-[320px] sm:flex-1">
+              <svg class="adm-ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <label for="search" class="sr-only">Search students by name or phone</label>
+              <input id="search" type="search" placeholder="Search name or phone" autocomplete="off" data-search>
+            </div>
+            <div class="adm-segment sm:ml-auto" role="group" aria-label="Filter by fee status">
+              <button type="button" aria-pressed="true" data-filter="all">All <span class="adm-n" data-count="all">0</span></button>
+              <button type="button" aria-pressed="false" data-filter="pending">Due <span class="adm-n" data-count="pending">0</span></button>
+              <button type="button" aria-pressed="false" data-filter="paid">Paid <span class="adm-n" data-count="paid">0</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phones: cards -->
+        <ul class="adm-cards xl:hidden" data-cards aria-label="Students"></ul>
+
+        <!-- Tablet & desktop: table -->
+        <div class="hidden overflow-x-auto xl:block">
+          <table class="adm-table">
+            <caption class="sr-only">Students and fee status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Course</th>
+                <th scope="col">Fee progress</th>
+                <th scope="col" class="num">Remaining</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+
+        <div class="adm-empty hidden" data-empty>
+          <svg class="adm-ico mx-auto size-8" aria-hidden="true"><use href="#i-search"/></svg>
+          <p class="mt-2 font-semibold text-ink">No students found</p>
+          <p class="text-[14px]">Try another name, number or filter.</p>
+        </div>
+        <p class="border-t border-adm-line px-4 py-3 text-[13px] text-adm-muted sm:px-5">Demo: reminders to sample students are simulated. For students you add, &ldquo;Remind&rdquo; opens WhatsApp with the message ready.</p>
+      </section>
+
+      <!-- ===================== Side column ===================== -->
+      <div class="grid gap-6 md:grid-cols-2 md:items-start">
+        <section class="adm-card p-4 sm:p-5" aria-labelledby="breakdown-title">
+          <h2 id="breakdown-title" class="text-[18px] font-bold">Pending by course</h2>
+          <p class="text-[14px] text-adm-muted">Share of fees still to collect</p>
+          <ul class="mt-4 space-y-4" data-breakdown></ul>
+        </section>
+
+        <section id="payments" class="adm-card scroll-mt-24 p-4 sm:p-5" aria-labelledby="payments-title">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="payments-title" class="text-[18px] font-bold">Recent payments</h2>
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-reset><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-reset"/></svg>Reset demo</button>
+          </div>
+          <ul class="mt-2" data-payments></ul>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <!-- Add student -->
-  <dialog class="admin-dialog" aria-labelledby="add-title" data-dialog="add">
+  <!-- Bottom tab bar (phones) -->
+  <nav class="adm-bottomnav md:hidden" aria-label="Dashboard sections">
+    <a href="#overview" class="adm-tab is-active" data-tab="overview" aria-current="page"><svg class="adm-ico" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Overview</span></a>
+    <a href="#students" class="adm-tab" data-tab="students"><svg class="adm-ico" aria-hidden="true"><use href="#i-users"/></svg><span>Students</span></a>
+    <button type="button" class="adm-fab" aria-label="Add student" data-open-add><svg class="adm-ico size-6" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <a href="#payments" class="adm-tab" data-tab="payments"><svg class="adm-ico" aria-hidden="true"><use href="#i-receipt"/></svg><span>Payments</span></a>
+    <button type="button" class="adm-tab" data-open-remind><svg class="adm-ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Remind</span><span class="adm-tab-badge" data-pending-badge>0</span></button>
+  </nav>
+
+  <!-- ===================== Sheets (bottom sheet on phones, dialog on desktop) ===================== -->
+  <dialog class="adm-sheet" aria-labelledby="add-title" data-sheet="add">
+    <div class="adm-sheet-handle" aria-hidden="true"></div>
     <form novalidate data-add-form>
-      <div class="flex items-center justify-between gap-[23px]">
-        <h2 id="add-title" class="text-subheading font-bold">Add student</h2>
-        <button type="button" class="u-link" data-close>Close</button>
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="add-title" class="text-[20px] font-bold">Add student</h2>
+        <button type="button" class="adm-icon-btn -mr-2" aria-label="Close" data-close><svg class="adm-ico" aria-hidden="true"><use href="#i-plus" transform="rotate(45 12 12)"/></svg></button>
       </div>
-      <div class="mt-[23px] grid gap-[20px] sm:grid-cols-2">
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <label for="a-name">Full name</label>
-          <input id="a-name" name="name" class="field" autocomplete="off" required aria-describedby="a-name-error">
-          <p id="a-name-error" class="field-error" hidden></p>
+          <label for="a-name" class="adm-label">Full name</label>
+          <input id="a-name" name="name" class="adm-input" autocomplete="off" required aria-describedby="a-name-error">
+          <p id="a-name-error" class="adm-error" hidden></p>
         </div>
         <div class="sm:col-span-2">
-          <label for="a-phone">Mobile number</label>
-          <input id="a-phone" name="phone" type="tel" inputmode="tel" class="field" autocomplete="off" placeholder="98765 43210" required aria-describedby="a-phone-error">
-          <p id="a-phone-error" class="field-error" hidden></p>
+          <label for="a-phone" class="adm-label">Mobile number</label>
+          <input id="a-phone" name="phone" type="tel" inputmode="tel" class="adm-input" autocomplete="off" placeholder="98765 43210" required aria-describedby="a-phone-error">
+          <p id="a-phone-error" class="adm-error" hidden></p>
         </div>
         <div>
-          <label for="a-course">Course</label>
-          <select id="a-course" name="course" class="field" data-course-options></select>
+          <label for="a-course" class="adm-label">Course</label>
+          <select id="a-course" name="course" class="adm-input adm-select" data-course-options></select>
         </div>
         <div>
-          <label for="a-branch">Branch</label>
-          <select id="a-branch" name="branch" class="field" data-branch-options></select>
+          <label for="a-branch" class="adm-label">Branch</label>
+          <select id="a-branch" name="branch" class="adm-input adm-select" data-branch-options></select>
         </div>
         <div>
-          <label for="a-fee">Total fee (₹)</label>
-          <input id="a-fee" name="fee" type="number" min="1" step="1" inputmode="numeric" class="field" required aria-describedby="a-fee-error">
-          <p id="a-fee-error" class="field-error" hidden></p>
+          <label for="a-fee" class="adm-label">Total fee (₹)</label>
+          <input id="a-fee" name="fee" type="number" min="1" step="1" inputmode="numeric" class="adm-input" required aria-describedby="a-fee-error">
+          <p id="a-fee-error" class="adm-error" hidden></p>
         </div>
         <div>
-          <label for="a-paid">Paid now (₹)</label>
-          <input id="a-paid" name="paid" type="number" min="0" step="1" inputmode="numeric" class="field" value="0" aria-describedby="a-paid-error">
-          <p id="a-paid-error" class="field-error" hidden></p>
+          <label for="a-paid" class="adm-label">Paid now (₹)</label>
+          <input id="a-paid" name="paid" type="number" min="0" step="1" inputmode="numeric" class="adm-input" value="0" aria-describedby="a-paid-error">
+          <p id="a-paid-error" class="adm-error" hidden></p>
         </div>
         <fieldset class="sm:col-span-2">
-          <legend>Paid by</legend>
-          <div class="mt-[8px] flex flex-wrap gap-[8px]">
-            <label class="pill-option"><input type="radio" name="mode" value="Cash" checked><span>Cash</span></label>
-            <label class="pill-option"><input type="radio" name="mode" value="UPI"><span>UPI</span></label>
-            <label class="pill-option"><input type="radio" name="mode" value="Card"><span>Card</span></label>
+          <legend class="adm-label">Paid by</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="adm-choice"><input type="radio" name="mode" value="Cash" checked><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-banknote"/></svg>Cash</span></label>
+            <label class="adm-choice"><input type="radio" name="mode" value="UPI"><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-phone"/></svg>UPI</span></label>
+            <label class="adm-choice"><input type="radio" name="mode" value="Card"><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-card"/></svg>Card</span></label>
           </div>
         </fieldset>
       </div>
-      <button type="submit" class="pill pill-outline mt-[24px]">Save student</button>
+      <button type="submit" class="adm-btn adm-btn-primary mt-6 w-full min-h-[48px]"><svg class="adm-ico" aria-hidden="true"><use href="#i-user-plus"/></svg>Save student</button>
     </form>
   </dialog>
 
-  <!-- Collect fee -->
-  <dialog class="admin-dialog" aria-labelledby="collect-title" data-dialog="collect">
+  <dialog class="adm-sheet" aria-labelledby="collect-title" data-sheet="collect">
+    <div class="adm-sheet-handle" aria-hidden="true"></div>
     <form novalidate data-collect-form>
-      <div class="flex items-center justify-between gap-[23px]">
-        <h2 id="collect-title" class="text-subheading font-bold">Collect fee</h2>
-        <button type="button" class="u-link" data-close>Close</button>
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="collect-title" class="text-[20px] font-bold">Collect fee</h2>
+        <button type="button" class="adm-icon-btn -mr-2" aria-label="Close" data-close><svg class="adm-ico" aria-hidden="true"><use href="#i-plus" transform="rotate(45 12 12)"/></svg></button>
       </div>
-      <p class="mt-[12px]" data-collect-summary></p>
-      <div class="mt-[23px]">
-        <label for="c-amount">Amount (₹)</label>
-        <input id="c-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" class="field" required aria-describedby="c-amount-error">
-        <p id="c-amount-error" class="field-error" hidden></p>
+      <div class="mt-4 flex items-center gap-3 rounded-2xl bg-adm-bg p-3" data-collect-summary></div>
+      <div class="mt-4">
+        <label for="c-amount" class="adm-label">Amount (₹)</label>
+        <input id="c-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" class="adm-input text-[20px] font-semibold" required aria-describedby="c-amount-error">
+        <p id="c-amount-error" class="adm-error" hidden></p>
+        <div class="mt-2 flex flex-wrap gap-2" data-quick-amounts></div>
       </div>
-      <fieldset class="mt-[20px]">
-        <legend>Paid by</legend>
-        <div class="mt-[8px] flex flex-wrap gap-[8px]">
-          <label class="pill-option"><input type="radio" name="mode" value="Cash" checked><span>Cash</span></label>
-          <label class="pill-option"><input type="radio" name="mode" value="UPI"><span>UPI</span></label>
-          <label class="pill-option"><input type="radio" name="mode" value="Card"><span>Card</span></label>
+      <fieldset class="mt-4">
+        <legend class="adm-label">Paid by</legend>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="adm-choice"><input type="radio" name="mode" value="Cash" checked><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-banknote"/></svg>Cash</span></label>
+          <label class="adm-choice"><input type="radio" name="mode" value="UPI"><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-phone"/></svg>UPI</span></label>
+          <label class="adm-choice"><input type="radio" name="mode" value="Card"><span><svg class="adm-ico size-4" aria-hidden="true"><use href="#i-card"/></svg>Card</span></label>
         </div>
       </fieldset>
-      <button type="submit" class="pill pill-outline mt-[24px]">Record payment</button>
+      <button type="submit" class="adm-btn adm-btn-primary mt-6 w-full min-h-[48px]" data-collect-submit>Record payment</button>
     </form>
   </dialog>
 
-  <!-- Remind all -->
-  <dialog class="admin-dialog" aria-labelledby="remind-title" data-dialog="remind">
+  <dialog class="adm-sheet" aria-labelledby="remind-title" data-sheet="remind">
+    <div class="adm-sheet-handle" aria-hidden="true"></div>
     <form novalidate data-remind-form>
-      <div class="flex items-center justify-between gap-[23px]">
-        <h2 id="remind-title" class="text-subheading font-bold">Send fee reminder</h2>
-        <button type="button" class="u-link" data-close>Close</button>
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="remind-title" class="text-[20px] font-bold">Send fee reminder</h2>
+        <button type="button" class="adm-icon-btn -mr-2" aria-label="Close" data-close><svg class="adm-ico" aria-hidden="true"><use href="#i-plus" transform="rotate(45 12 12)"/></svg></button>
       </div>
-      <p class="mt-[12px]" data-remind-summary></p>
-      <div class="mt-[23px]">
-        <label for="r-message">Message</label>
-        <textarea id="r-message" name="message" rows="4" class="field" aria-describedby="r-message-hint"></textarea>
-        <p id="r-message-hint" class="mt-[8px]">{name} and {amount} are filled in for each student.</p>
+      <div class="mt-4 flex items-center gap-3 rounded-2xl bg-amber-50 p-3">
+        <span class="adm-kpi-ico tone-amber shrink-0" aria-hidden="true"><svg class="adm-ico"><use href="#i-bell"/></svg></span>
+        <p class="text-[15px]" data-remind-summary></p>
       </div>
-      <button type="submit" class="pill pill-outline mt-[24px]" data-remind-submit>Send reminder</button>
+      <div class="mt-4">
+        <label for="r-message" class="adm-label">Message</label>
+        <textarea id="r-message" name="message" rows="4" class="adm-input min-h-[120px] resize-y" aria-describedby="r-message-hint"></textarea>
+        <p id="r-message-hint" class="mt-1.5 text-[13px] text-adm-muted">{name} and {amount} are filled in for each student.</p>
+      </div>
+      <div class="mt-3 rounded-2xl border border-adm-line p-3">
+        <p class="text-[12px] font-semibold uppercase tracking-wide text-adm-muted">Preview</p>
+        <p class="mt-1 text-[14px]" data-remind-preview></p>
+      </div>
+      <button type="submit" class="adm-btn adm-btn-primary mt-6 w-full min-h-[48px]" data-remind-submit><svg class="adm-ico" aria-hidden="true"><use href="#i-send"/></svg>Send reminder</button>
     </form>
   </dialog>
 
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <div class="adm-toast" role="status" aria-live="polite" data-toast>
+    <svg class="adm-ico text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg><span data-toast-text></span>
+  </div>
 </body>
 </html>
