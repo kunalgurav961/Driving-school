@@ -16,16 +16,16 @@ let amber read like road-sign paint / headlights.
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--color-asphalt-950` | `#05070C` | Hero, reviews, footer background |
-| `--color-asphalt-900` | `#0A0E17` | Journey section, featured pricing card |
-| `--color-asphalt-800` | `#111726` | Cards on dark |
-| `--color-asphalt-700` | `#1B2335` | Borders / dividers on dark |
+| `--color-asphalt-950` | `#05070C` | Hero (3D scene), header glass, preloader |
+| `--color-asphalt-900` | `#0A0E17` | Sticky mobile CTA, journey road markers |
+| `--color-neu` | `#EFE9DE` | Light neumorphic surface (see below) |
+| `--color-neu-dark` | `#151A25` | Dark neumorphic surface (see below) |
 | `--color-primary-deep` | `#92400E` | Amber **text** on light backgrounds (5.9:1 on the soft stone base) |
 | `--color-ink` | `#0F172A` | Headings & body on light (replaces Master's `#78350F` for neutrality) |
 
 - Amber `#F59E0B` is **never** used as text on light backgrounds (2:1 contrast) — fills only.
 - Amber text on dark uses `#FBBF24` (11:1 on asphalt).
-- **Focus ring** uses Accent blue `#2563EB` (3px outline, 3px offset) because it clears 3:1 on both cream and asphalt
+- **Focus ring** uses Accent blue `#2563EB` (3px outline, 3px offset) because it clears 3:1 on both soft surfaces
   (Master's black ring is invisible on dark sections).
 
 ## Neumorphism (Soft UI) Layer
