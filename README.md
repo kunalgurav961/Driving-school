@@ -14,6 +14,9 @@ The visual direction was generated with the **UI/UX Pro Max** design package.
   (MotionPath + DrawSVG) and lights up each step, and animated stat counters.
 - **Motion (Framer Motion):** in-view reveals, scroll progress bar, spring hover/press/magnetic buttons,
   3D tilt cards, pricing toggle with number tweening, FAQ accordion, mobile menu and form success animation.
+- **Neumorphism (soft UI):** content sections use a warm-stone light surface and a deep-navy dark surface. Cards,
+  tiles and controls are embossed, and selected states are pressed in with an amber LED indicator (filters,
+  pricing toggle, FAQ knobs, form fields and options). See `design-system/apex-driving-academy/pages/home.md`.
 - **Sections:** Hero · Why us (bento grid) · Courses · How it works · Stats · Instructors · Pricing · Reviews ·
   FAQ · Booking form · Footer, plus a sticky mobile "Book now" bar.
 - **Accessible & responsive:** semantic landmarks, skip link, visible focus rings, labelled form with inline
@@ -61,6 +64,7 @@ All business details are **placeholders**. Replace them before going live:
 | Instructors, reviews, stats | `index.html` (`#instructors`, `#reviews`, `data-count` stats) |
 | Booking form submission | `src/js/main.js` → `initForm()`: replace the simulated delay with a `fetch` to your backend or form service |
 | Colors & fonts | `src/css/input.css` `@theme` block (mirrors `design-system/.../MASTER.md`) |
+| Neumorphic surfaces & shadows | `src/css/input.css` → `.neu-light` / `.neu-dark` variables and `.neu-*` classes |
 
 After editing anything in `src/`, run `npm run build`. Tailwind only generates classes it finds in
 `index.html` and `src/js`.

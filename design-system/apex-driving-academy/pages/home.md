@@ -20,13 +20,45 @@ let amber read like road-sign paint / headlights.
 | `--color-asphalt-900` | `#0A0E17` | Journey section, featured pricing card |
 | `--color-asphalt-800` | `#111726` | Cards on dark |
 | `--color-asphalt-700` | `#1B2335` | Borders / dividers on dark |
-| `--color-primary-deep` | `#B45309` | Amber **text** on light backgrounds (4.9:1 on cream) |
+| `--color-primary-deep` | `#92400E` | Amber **text** on light backgrounds (5.9:1 on the soft stone base) |
 | `--color-ink` | `#0F172A` | Headings & body on light (replaces Master's `#78350F` for neutrality) |
 
 - Amber `#F59E0B` is **never** used as text on light backgrounds (2:1 contrast) — fills only.
 - Amber text on dark uses `#FBBF24` (11:1 on asphalt).
 - **Focus ring** uses Accent blue `#2563EB` (3px outline, 3px offset) because it clears 3:1 on both cream and asphalt
   (Master's black ring is invisible on dark sections).
+
+## Neumorphism (Soft UI) Layer
+
+Style source: UI/UX Pro Max `neumorphism`: *embossed / debossed, monochromatic, one light source,
+smooth 150ms press*. Accessibility risk is **high**, so the mitigations below are mandatory.
+
+| Surface | Base | Shadow (bottom-right) | Highlight (top-left) | Used in |
+|---------|------|-----------------------|----------------------|---------|
+| `.neu-light` | `#EFE9DE` warm stone | `#C9BFAC` | `#FFFFFF` | Why, Courses, Instructors, Pricing, FAQ |
+| `.neu-dark` | `#151A25` | `#0A0D13` | `#212939` | Kinetic band, Journey, Reviews, Booking, Footer |
+
+Components (all read the section's CSS variables, so they work on both surfaces):
+
+| Class | Meaning |
+|-------|---------|
+| `.neu-raised` / `-sm` / `-lg` | Extruded surface: cards, tiles, FAQ items |
+| `.neu-inset` / `-sm` | Pressed-in surface: inputs, badges, progress tracks, toggle track |
+| `.neu-btn` + `.neu-convex` | Pressable knob: raised → deeper on hover → inset on `:active` |
+| `.neu-shadow` / `-sm` | Shadow only, for coloured surfaces (amber tiles and badges) |
+| `.neu-groove-top` | Engraved divider |
+
+**State language:** *raised = available, pressed-in = selected/active*. Every pressed state also changes
+text colour to the accent (amber-800 on light, amber-400 on dark), and selected filters/options show an
+**amber LED dot**, so state never relies on shadow alone.
+
+**Mandatory mitigations**
+- Text ≥ 4.5:1 on both bases (checked: ink 14.8, slate-600 6.3, amber-800 5.9 on light; slate-400 6.8, amber-400 10.4 on dark).
+- 1px highlight edge (`--neu-edge`) on raised elements so boundaries stay visible.
+- Primary CTAs stay **solid amber** (high contrast); soft styling is only for secondary controls.
+- Blue focus ring (3px, 3.4–4.3:1) is unchanged on every control.
+- Never combine `.neu-*` with Tailwind `ring-*` / `shadow-*` utilities on the same element (they override `box-shadow`).
+- Not used over the Three.js hero, header, ticker or sticky CTA (soft shadows need a flat, matching background).
 
 ## Layout Overrides
 
@@ -41,7 +73,7 @@ let amber read like road-sign paint / headlights.
 - Master says "no gradients/shadows" for this page type — **overridden**: soft amber glows, glass HUD cards,
   grain overlay on dark sections and layered shadows on cards are allowed to create depth.
 - Buttons are pill-shaped (`border-radius: 9999px`), min-height 48px.
-- Cards: `rounded-3xl` (24px), 1px border, lift on hover via inner wrapper (no layout shift).
+- Cards: `rounded-3xl` (24px), neumorphic raised surface, lift on hover via inner wrapper (no layout shift).
 
 ## Motion
 
