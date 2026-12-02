@@ -5,6 +5,7 @@
    ========================================================================== */
 @import "tailwindcss" source(none);
 @source "../../index.html";
+@source "../../admin-dashboard.html";
 @source "../js";
 
 @theme {
@@ -417,6 +418,75 @@
     outline-offset: 2px;
   }
   .whatsapp-fab:focus-visible .whatsapp-fab-icon { background: var(--color-ink); color: var(--color-paper); }
+
+  /* ---------------------------------------------------------------------- */
+  /* Admin dashboard (demo) — same tokens, hairlines, no shadows             */
+  /* ---------------------------------------------------------------------- */
+  .admin-dialog {
+    width: min(540px, calc(100vw - 32px));
+    max-height: calc(100svh - 32px);
+    margin: auto;
+    padding: 24px;
+    overflow-y: auto;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .admin-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    padding: 12px 16px 12px 0;
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .data-table td {
+    padding: 16px 16px 16px 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .data-table .actions { white-space: nowrap; text-align: right; padding-right: 0; }
+  .data-table .actions .u-link + .u-link { margin-left: 14px; }
+  .data-table tbody tr { transition: background-color 150ms ease; }
+  .data-table tbody tr:hover { background: var(--color-faint-ash); }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .status-unpaid { background: var(--color-ink); color: var(--color-paper); }
+  .status-paid { background: var(--color-faint-ash); border-color: var(--color-faint-ash); }
+
+  .meter { height: 6px; overflow: hidden; border-radius: 9999px; background: var(--color-paper); }
+  .meter > span { display: block; height: 100%; background: var(--color-ink); transition: width 400ms var(--ease-out-expo); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 90;
+    max-width: calc(100vw - 32px);
+    padding: 12px 20px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  button.pill:disabled { opacity: 0.4; }
 }
 
 /* -------------------------------------------------------------------------- */

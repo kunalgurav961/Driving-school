@@ -31,6 +31,12 @@ few deliberate adaptations are in [`design-system/IMPLEMENTATION.md`](design-sys
   accordion, mobile menu, WhatsApp button and spring press/magnetic pills.
 - **Live details:** the nav shows the current time in Pune (IST) and an "Open now / Closed now" status, mirrored
   by the 8px dot.
+- **Admin dashboard (demo)** — [`admin-dashboard.html`](admin-dashboard.html), linked from the site's nav and
+  footer: overview stats (students, fees collected and pending, students with fees remaining, fully paid,
+  collection rate), add students, collect fees, recent payments, search and filters, and a **"Send fee
+  reminder"** button. Data is saved in the browser (localStorage) and starts with sample students. Reminders to
+  sample students are simulated; for students you add, "Remind" opens WhatsApp with the message ready. A live
+  version needs a backend, an admin login and an SMS/WhatsApp provider.
 - **Accessible & responsive:** semantic landmarks, skip link, visible focus outlines, keyboard tabs and menu
   (focus trap and Esc), labelled form with inline validation, `prefers-reduced-motion` support (static 3D frame,
   no motion) and content visible without JavaScript. Tested at 360–1440px with no horizontal scroll.
@@ -46,7 +52,7 @@ To edit and rebuild:
 ```bash
 npm install
 npm run dev      # builds, watches CSS + JS, serves at http://localhost:5173
-npm run build    # production build → assets/css/styles.css, assets/js/main.js, assets/js/scene.js
+npm run build    # production build → assets/css/styles.css, assets/js/main.js, scene.js, admin.js
 ```
 
 ### Building on Android / mobile editors
@@ -60,8 +66,10 @@ crashes if its output is redirected to a file (`npm run build > log.txt`), but p
 
 ```
 index.html                     # page markup (Tailwind utility classes)
+admin-dashboard.html           # admin dashboard demo (students & fees)
 src/css/input.css              # Tailwind v4 entry: design tokens (@theme), base + component styles
 src/js/main.js                 # GSAP + Motion interactions
+src/js/admin.js                # admin dashboard logic (localStorage demo data, reminders)
 src/js/scene.js                # Three.js night-drive showcase
 assets/css/styles.css          # built CSS (generated)
 assets/js/main.js, scene.js    # built JS bundles (generated)

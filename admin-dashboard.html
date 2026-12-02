@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard — Kailas Giri Driving School (demo)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/admin.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="pill pill-outline sr-only z-[200] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+
+  <header class="page flex items-center justify-between gap-[23px] py-[19px]">
+    <a href="index.html" class="font-bold">KAILAS GIRI <span class="font-normal">&middot; Admin</span></a>
+    <p class="hidden md:block" data-today></p>
+    <a href="index.html" class="u-link">View website</a>
+  </header>
+
+  <main id="main" class="page pb-[96px]">
+    <div class="label-row"><span>Dashboard</span><span>Demo &middot; sample data</span></div>
+
+    <div class="mt-[58px] flex flex-wrap items-end justify-between gap-[23px]">
+      <div>
+        <h1 class="text-heading-lg font-bold">Students &amp; fees</h1>
+        <p class="mt-[8px] max-w-[520px]">Add students, record fee payments and remind anyone whose fees are remaining.</p>
+      </div>
+      <div class="flex flex-wrap gap-[8px]">
+        <button type="button" class="pill pill-outline" data-open-add>+ Add student</button>
+        <button type="button" class="pill pill-outline" data-open-remind-all><span class="dot" aria-hidden="true"></span><span>Send fee reminder (<span data-pending-count>0</span>)</span></button>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <section class="mt-[58px] grid grid-cols-2 gap-[12px] sm:gap-[23px] lg:grid-cols-3" aria-label="Overview">
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Total students</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="students">0</p>
+        <p class="mt-[4px]" data-sub="students"></p>
+      </div>
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Fees collected</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="collected">₹0</p>
+        <p class="mt-[4px]" data-sub="collected"></p>
+      </div>
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Fees pending</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="pending">₹0</p>
+        <p class="mt-[4px]" data-sub="pending"></p>
+      </div>
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Students with fees remaining</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="pendingStudents">0</p>
+        <p class="mt-[4px]" data-sub="pendingStudents"></p>
+      </div>
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Fully paid</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="paid">0</p>
+        <p class="mt-[4px]" data-sub="paid"></p>
+      </div>
+      <div class="rounded-card bg-faint-ash p-[16px] sm:p-[24px]">
+        <p>Collection rate</p>
+        <p class="mt-[12px] text-heading font-bold tabular-nums sm:mt-[23px]" data-stat="rate">0%</p>
+        <div class="meter mt-[12px]" role="presentation"><span data-meter style="width: 0%"></span></div>
+      </div>
+    </section>
+
+    <!-- Students -->
+    <section class="mt-[96px]" aria-labelledby="students-title">
+      <div class="label-row"><h2 id="students-title" class="font-normal">Students</h2><span data-showing></span></div>
+
+      <div class="mt-[23px] flex flex-wrap items-end justify-between gap-[23px]">
+        <div class="w-full max-w-[360px]">
+          <label for="search" class="sr-only">Search students by name or phone</label>
+          <input id="search" type="search" class="field" placeholder="Search name or phone" autocomplete="off" data-search>
+        </div>
+        <div class="flex flex-wrap gap-[8px]" role="group" aria-label="Filter by fee status">
+          <button type="button" class="pill pill-toggle" aria-pressed="true" data-filter="all"><span class="dot" aria-hidden="true"></span>All</button>
+          <button type="button" class="pill pill-toggle" aria-pressed="false" data-filter="pending"><span class="dot" aria-hidden="true"></span>Fees remaining</button>
+          <button type="button" class="pill pill-toggle" aria-pressed="false" data-filter="paid"><span class="dot" aria-hidden="true"></span>Paid</button>
+        </div>
+      </div>
+
+      <div class="mt-[23px] overflow-x-auto">
+        <table class="data-table min-w-[880px]">
+          <caption class="sr-only">Students and fee status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">Course</th>
+              <th scope="col">Branch</th>
+              <th scope="col" class="num">Total fee</th>
+              <th scope="col" class="num">Paid</th>
+              <th scope="col" class="num">Remaining</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <p class="mt-[23px] hidden" data-empty>No students match this search.</p>
+      <p class="mt-[23px] max-w-[720px]">Demo: reminders to the sample students are simulated. For students you add yourself, &ldquo;Remind&rdquo; opens WhatsApp with the message ready to send.</p>
+    </section>
+
+    <!-- Recent payments -->
+    <section class="mt-[96px]" aria-labelledby="payments-title">
+      <div class="label-row"><h2 id="payments-title" class="font-normal">Recent payments</h2><button type="button" class="u-link" data-reset>Reset demo data</button></div>
+      <ul class="mt-[12px]" data-payments></ul>
+    </section>
+  </main>
+
+  <!-- Add student -->
+  <dialog class="admin-dialog" aria-labelledby="add-title" data-dialog="add">
+    <form novalidate data-add-form>
+      <div class="flex items-center justify-between gap-[23px]">
+        <h2 id="add-title" class="text-subheading font-bold">Add student</h2>
+        <button type="button" class="u-link" data-close>Close</button>
+      </div>
+      <div class="mt-[23px] grid gap-[20px] sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="a-name">Full name</label>
+          <input id="a-name" name="name" class="field" autocomplete="off" required aria-describedby="a-name-error">
+          <p id="a-name-error" class="field-error" hidden></p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="a-phone">Mobile number</label>
+          <input id="a-phone" name="phone" type="tel" inputmode="tel" class="field" autocomplete="off" placeholder="98765 43210" required aria-describedby="a-phone-error">
+          <p id="a-phone-error" class="field-error" hidden></p>
+        </div>
+        <div>
+          <label for="a-course">Course</label>
+          <select id="a-course" name="course" class="field" data-course-options></select>
+        </div>
+        <div>
+          <label for="a-branch">Branch</label>
+          <select id="a-branch" name="branch" class="field" data-branch-options></select>
+        </div>
+        <div>
+          <label for="a-fee">Total fee (₹)</label>
+          <input id="a-fee" name="fee" type="number" min="1" step="1" inputmode="numeric" class="field" required aria-describedby="a-fee-error">
+          <p id="a-fee-error" class="field-error" hidden></p>
+        </div>
+        <div>
+          <label for="a-paid">Paid now (₹)</label>
+          <input id="a-paid" name="paid" type="number" min="0" step="1" inputmode="numeric" class="field" value="0" aria-describedby="a-paid-error">
+          <p id="a-paid-error" class="field-error" hidden></p>
+        </div>
+        <fieldset class="sm:col-span-2">
+          <legend>Paid by</legend>
+          <div class="mt-[8px] flex flex-wrap gap-[8px]">
+            <label class="pill-option"><input type="radio" name="mode" value="Cash" checked><span>Cash</span></label>
+            <label class="pill-option"><input type="radio" name="mode" value="UPI"><span>UPI</span></label>
+            <label class="pill-option"><input type="radio" name="mode" value="Card"><span>Card</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <button type="submit" class="pill pill-outline mt-[24px]">Save student</button>
+    </form>
+  </dialog>
+
+  <!-- Collect fee -->
+  <dialog class="admin-dialog" aria-labelledby="collect-title" data-dialog="collect">
+    <form novalidate data-collect-form>
+      <div class="flex items-center justify-between gap-[23px]">
+        <h2 id="collect-title" class="text-subheading font-bold">Collect fee</h2>
+        <button type="button" class="u-link" data-close>Close</button>
+      </div>
+      <p class="mt-[12px]" data-collect-summary></p>
+      <div class="mt-[23px]">
+        <label for="c-amount">Amount (₹)</label>
+        <input id="c-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" class="field" required aria-describedby="c-amount-error">
+        <p id="c-amount-error" class="field-error" hidden></p>
+      </div>
+      <fieldset class="mt-[20px]">
+        <legend>Paid by</legend>
+        <div class="mt-[8px] flex flex-wrap gap-[8px]">
+          <label class="pill-option"><input type="radio" name="mode" value="Cash" checked><span>Cash</span></label>
+          <label class="pill-option"><input type="radio" name="mode" value="UPI"><span>UPI</span></label>
+          <label class="pill-option"><input type="radio" name="mode" value="Card"><span>Card</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="pill pill-outline mt-[24px]">Record payment</button>
+    </form>
+  </dialog>
+
+  <!-- Remind all -->
+  <dialog class="admin-dialog" aria-labelledby="remind-title" data-dialog="remind">
+    <form novalidate data-remind-form>
+      <div class="flex items-center justify-between gap-[23px]">
+        <h2 id="remind-title" class="text-subheading font-bold">Send fee reminder</h2>
+        <button type="button" class="u-link" data-close>Close</button>
+      </div>
+      <p class="mt-[12px]" data-remind-summary></p>
+      <div class="mt-[23px]">
+        <label for="r-message">Message</label>
+        <textarea id="r-message" name="message" rows="4" class="field" aria-describedby="r-message-hint"></textarea>
+        <p id="r-message-hint" class="mt-[8px]">{name} and {amount} are filled in for each student.</p>
+      </div>
+      <button type="submit" class="pill pill-outline mt-[24px]" data-remind-submit>Send reminder</button>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
