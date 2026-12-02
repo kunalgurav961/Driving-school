@@ -1,12 +1,13 @@
 /**
- * Apex Driving Academy — Three.js hero scene
+ * Apex Driving Academy — Three.js night-drive showcase
  *
  * A procedurally modelled driving-school car (lit roof sign + learner plate) cruising a
- * night road past streetlights, guard rails, trees and a distant city skyline.
+ * night road past streetlights, guard rails, trees and a distant city skyline. It lives inside a
+ * full-bleed showcase card (showcase content is the only place colour appears in the design system).
  * No external models or textures — everything is generated in code.
  *
  * Performance: DPR capped (2 desktop / 1.5 mobile), shared geometries & materials, instancing
- * for repeated props, rendering paused when the hero is off-screen or the tab is hidden.
+ * for repeated props, rendering paused when the card is off-screen or the tab is hidden.
  * Accessibility: a single static frame is rendered when `prefers-reduced-motion` is set.
  */
 import {
@@ -50,7 +51,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const canvas = document.getElementById('hero-canvas');
+const canvas = document.getElementById('drive-canvas');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function supportsWebGL() {
@@ -606,21 +607,21 @@ function init() {
       // Desktop: car right of the headline
       camera.fov = 30;
       camBase.set(CAR_X + 3.2, 3.6, 13);
-      aimAt(0.42, -0.24, aspect);
+      aimAt(0.14, -0.3, aspect);
     } else if (aspect >= 0.85) {
       camera.fov = 36;
       camBase.set(CAR_X + 3.6, 4, 15.5);
-      aimAt(0.22, -0.42, aspect);
+      aimAt(0.08, -0.34, aspect);
     } else if (aspect >= 0.5) {
       // Tablet portrait: car below the copy
       camera.fov = 42;
       camBase.set(CAR_X + 3.4, 4, 17);
-      aimAt(0.06, -0.5, aspect);
+      aimAt(0.04, -0.36, aspect);
     } else {
       // Phone: the hero is taller than the copy; park the car in the space below it
       camera.fov = 40;
       camBase.set(CAR_X + 3.6, 4.4, 22);
-      aimAt(0.08, -0.6, aspect);
+      aimAt(0.06, -0.38, aspect);
     }
     introFrom.copy(camBase).add(new Vector3(-3, 6, 14));
     lookFrom.copy(lookBase).add(new Vector3(0, 2, -10));
@@ -637,11 +638,14 @@ function init() {
     }, { passive: true });
   }
 
+  // Scroll parallax relative to the card: -0.5 (entering from below) … 0.5 (leaving at the top)
   let scrollP = 0;
   let scrollS = 0;
   const hero = canvas.parentElement;
   const onScroll = () => {
-    scrollP = MathUtils.clamp(window.scrollY / Math.max(hero.offsetHeight, 1), 0, 1);
+    const r = hero.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    scrollP = MathUtils.clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -651,8 +655,14 @@ function init() {
   let introStartAt = reduceMotion ? -Infinity : null;
   let introT = reduceMotion ? 1 : 0;
   const startIntro = () => { if (introStartAt === null) introStartAt = performance.now(); };
-  window.addEventListener('apex:intro', startIntro, { once: true });
-  setTimeout(startIntro, 3500);
+  // Start the swoop the first time the card is properly in view
+  const introObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      startIntro();
+      introObserver.disconnect();
+    }
+  }, { threshold: 0.35 });
+  introObserver.observe(hero);
 
   /* Simulation ------------------------------------------------------------ */
   const timer = new Timer();
