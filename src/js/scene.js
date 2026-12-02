@@ -1,5 +1,5 @@
 /**
- * Apex Driving Academy — Three.js night-drive showcase
+ * Kailas Giri Driving School — Three.js night-drive showcase
  *
  * A procedurally modelled driving-school car (lit roof sign + learner plate) cruising a
  * night road past streetlights, guard rails, trees and a distant city skyline. It lives inside a
@@ -140,7 +140,7 @@ const makeSignTexture = () => canvasTexture(512, 144, (g, w, h) => {
   g.font = '800 64px Outfit, "Arial Black", Arial, sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText('DRIVING SCHOOL', w / 2, h / 2 - 10, w - 40);
+  g.fillText('KAILAS GIRI', w / 2, h / 2 - 10, w - 40);
 });
 
 const makeLPlateTexture = () => canvasTexture(128, 128, (g, w, h) => {
@@ -310,7 +310,7 @@ function createCar(tex) {
     car.add(m);
   });
 
-  // Roof sign: "DRIVING SCHOOL"
+  // Roof sign: "KAILAS GIRI"
   const signLit = new MeshBasicMaterial({ map: tex.sign });
   const signBody = new MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.45 });
   const sign = new Mesh(new BoxGeometry(0.22, 0.27, 0.96), [signLit, signLit, signBody, signBody, signBody, signBody]);

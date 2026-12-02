@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Apex Driving Academy — Tailwind CSS v4 entry
+   Kailas Giri Driving School — Tailwind CSS v4 entry
    Editorial monochrome system — tokens from design-system/DESIGN.md
    "Oversized type on white gallery floor — the wordmark is the room."
    ========================================================================== */
@@ -212,13 +212,22 @@
     line-height: 1;
     transform: translateY(0.55em);
   }
+  /* "KAILAS / GIRI" — two lines at 211px; capped at 24vw so "KAILAS" (3.36em wide) fits phones */
+  .hero-mark {
+    font-size: min(24vw, 211px);
+    line-height: 0.9;
+    letter-spacing: -0.057em;
+  }
+  /* "KAILAS GIRI" on one line (5.28em wide), filling the page width */
   .footer-mark {
     font-weight: 700;
-    font-size: min(31vw, 440px);
+    font-size: min(calc((100vw - var(--gutter) * 2) / 5.45), 220px);
     line-height: 0.78;
     letter-spacing: -0.057em;
     white-space: nowrap;
   }
+  /* Map embed — greyscale so it sits inside the monochrome system */
+  .map { border: 0; filter: grayscale(1) contrast(1.05); }
 
   /* SplitText masks: pad so tight display tracking and descenders are never clipped */
   .split-line-mask {

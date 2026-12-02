@@ -1,5 +1,5 @@
 /**
- * Apex Driving Academy — interactions & motion
+ * Kailas Giri Driving School — interactions & motion
  * Editorial monochrome system (design-system/DESIGN.md): type is the architecture,
  * motion stays quiet and purposeful.
  *
@@ -33,9 +33,10 @@ const pad = (n) => String(n).padStart(2, '0');
 /* -------------------------------------------------------------------------- */
 /* Live clock + "open now" status (nav & footer)                               */
 /* -------------------------------------------------------------------------- */
-// Set to the school's IANA time zone, e.g. 'America/Toronto'. Undefined = visitor's local time.
-const SCHOOL_TIME_ZONE = undefined;
-const OPENING_HOURS = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], from: 7, to: 20 };
+// The school is in Pune, so show Indian Standard Time whatever the visitor's time zone.
+const SCHOOL_TIME_ZONE = 'Asia/Kolkata';
+// Office hours: Monday–Saturday, 10:00–20:00 (confirm with the school and adjust if needed).
+const OPENING_HOURS = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], from: 10, to: 20 };
 
 function initClock() {
   const timeEls = $$('[data-clock-time]');
@@ -255,10 +256,10 @@ function initCourses() {
   const out = {
     name: $('[data-course-name]'),
     desc: $('[data-course-desc]'),
-    duration: $('[data-course-duration]'),
-    lessons: $('[data-course-lessons]'),
-    car: $('[data-course-car]'),
-    price: $('[data-course-price]'),
+    vehicle: $('[data-course-vehicle]'),
+    for: $('[data-course-for]'),
+    trainer: $('[data-course-trainer]'),
+    fees: $('[data-course-fees]'),
     stat: $('[data-course-stat]'),
     counts: $$('[data-course-count]'),
     book: $('[data-course-book]'),
@@ -280,10 +281,10 @@ function initCourses() {
     const d = tab.dataset;
     out.name.textContent = d.name;
     out.desc.textContent = d.desc;
-    out.duration.textContent = d.duration;
-    out.lessons.textContent = d.lessons;
-    out.car.textContent = d.car;
-    out.price.textContent = d.from;
+    out.vehicle.textContent = d.vehicle;
+    out.for.textContent = d.for;
+    out.trainer.textContent = d.trainer;
+    out.fees.textContent = d.fees;
     out.stat.textContent = d.stat;
     out.counts.forEach((el) => { el.textContent = `${pad(i + 1)} / ${pad(tabs.length)}`; });
     out.book.textContent = `Book ${d.name}`;
@@ -535,9 +536,9 @@ function initForm() {
 
   const rules = {
     name: (v) => v.trim().length >= 2 || 'Please enter your full name.',
-    phone: (v) => (/^[+()\d\s.-]{7,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7) || 'Please enter a valid phone number, e.g. (555) 123-4567.',
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address, e.g. you@example.com.',
-    course: (v) => v !== '' || 'Please choose a course or package.',
+    phone: (v) => (/^[+()\d\s.-]{10,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 10) || 'Please enter a valid mobile number, e.g. 98765 43210.',
+    email: (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address, e.g. you@example.com.',
+    course: (v) => v !== '' || 'Please choose a course.',
     date: (v) => !v || v >= today || 'Please choose today or a future date.',
   };
   const fields = Object.keys(rules).map((name) => form.elements[name]);
@@ -602,17 +603,20 @@ function initForm() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* WhatsApp button: full number near the top, icon-only while reading (phones) */
+/* WhatsApp button (phones): shows the number for a few seconds after load,   */
+/* then shrinks to an icon so it never sits on top of the text you're reading */
 /* -------------------------------------------------------------------------- */
 function initWhatsApp() {
   const fab = $('[data-whatsapp]');
   if (!fab) return;
   const phone = window.matchMedia('(max-width: 639.98px)');
   let ticking = false;
+  let peekDone = false;
   const update = () => {
-    fab.classList.toggle('is-compact', phone.matches && window.scrollY > 160);
+    fab.classList.toggle('is-compact', phone.matches && (peekDone || window.scrollY > 160));
     ticking = false;
   };
+  setTimeout(() => { peekDone = true; update(); }, 5000);
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;

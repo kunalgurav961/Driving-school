@@ -1,8 +1,8 @@
 {
-  "name": "apex-driving-academy",
+  "name": "kailas-giri-driving-school",
   "version": "1.0.0",
   "private": true,
-  "description": "Modern driving school website — HTML, Tailwind CSS, GSAP, Motion (Framer Motion) and Three.js",
+  "description": "Kailas Giri Driving School website (Shivane, Pune) — HTML, Tailwind CSS, GSAP, Motion (Framer Motion) and Three.js",
   "scripts": {
     "build:css": "tailwindcss -i ./src/css/input.css -o ./assets/css/styles.css --minify",
     "build:js": "esbuild src/js/main.js src/js/scene.js --bundle --minify --format=iife --target=es2020 --outdir=assets/js",

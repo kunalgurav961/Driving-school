@@ -1,7 +1,10 @@
-# Apex Driving Academy — Driving School Website
+# Kailas Giri Driving School — Website
 
-A single-page website for a driving school, built with **HTML**, **Tailwind CSS v4**, **JavaScript**,
-**GSAP**, **Motion** (the vanilla-JS successor of Framer Motion) and **Three.js**.
+Website for **Kailas Giri Driving School** (Kailas Giri Motor Driving School), Shivane, Pune, established 1986.
+It is a single page built with **HTML**, **Tailwind CSS v4**, **JavaScript**, **GSAP**, **Motion** (the
+vanilla-JS successor of Framer Motion) and **Three.js**.
+
+**Main office:** Office No. 40, Sai Shraddha Apartment, NDA Road, near More Petroleum, Shivane, Pune 411023.
 
 The design follows the editorial style reference in [`design-system/DESIGN.md`](design-system/DESIGN.md):
 *oversized type on a white gallery floor, where the wordmark is the room.* Implementation notes and the
@@ -14,16 +17,20 @@ few deliberate adaptations are in [`design-system/IMPLEMENTATION.md`](design-sys
   pill-shaped controls and underlined text links instead of filled buttons.
 - **Colour only in showcase content:** a yellow featured card in the hero, a Three.js night-drive card and a
   blue-to-purple ratings card. The UI chrome itself has no hue.
-- **Three.js showcase:** a procedurally modelled driving-school car (lit roof sign and L-plate) cruising a night
+- **Real school content:** established 1986; car (LMV) and heavy-vehicle (HMV) training; ladies batches with a
+  female trainer; five branches (Shivane, Warje Malwadi, Kondhwe-Dhawade, Pashan, Bavdhan); Justdial rating;
+  address, phone numbers, map and directions; WhatsApp chat button.
+- **Three.js showcase:** a procedurally modelled driving-school car (lit "KAILAS GIRI" roof sign and L-plate) cruising a night
   road past streetlights, guard rails and a city skyline. The camera swoops in when the card comes into view and
   reacts to the mouse and to scrolling. No external 3D models or textures.
 - **GSAP:** the hero wordmark rises letter by letter (SplitText), headings reveal line by line, kinetic display
   type scrubs with scroll, the five-step process is a **pinned horizontal track** with a progress hairline and
   dot, and stats count up.
 - **Motion (Framer Motion):** in-view reveals, scroll progress hairline, course list as accessible vertical tabs
-  (Ink vs Steel tonal hierarchy), an Ink preview card that follows the cursor over the instructor index, pricing
-  number tweens, a review slider, FAQ accordion, mobile menu and spring press/magnetic pills.
-- **Live details:** the nav shows the local time and an "Open now / Closed now" status, mirrored by the 8px dot.
+  (Ink vs Steel tonal hierarchy), an Ink preview card that follows the cursor over the branch index, FAQ
+  accordion, mobile menu, WhatsApp button and spring press/magnetic pills.
+- **Live details:** the nav shows the current time in Pune (IST) and an "Open now / Closed now" status, mirrored
+  by the 8px dot.
 - **Accessible & responsive:** semantic landmarks, skip link, visible focus outlines, keyboard tabs and menu
   (focus trap and Esc), labelled form with inline validation, `prefers-reduced-motion` support (static 3D frame,
   no motion) and content visible without JavaScript. Tested at 360–1440px with no horizontal scroll.
@@ -66,17 +73,19 @@ design-system/
 
 ## Customising
 
-All business details are **placeholders**. Replace them before going live:
+The business details come from the school's own website and public listings (Justdial, Facebook). Please
+confirm them with the school, especially phone numbers and office hours, which differ between listings.
 
 | What | Where |
 |------|-------|
-| Brand name | `index.html` (`APEX` wordmark, nav, footer), `assets/img/favicon.svg` |
-| Phone, email, address, hours | `index.html` (menu, contact section, footer, JSON-LD in `<head>`) |
-| WhatsApp number (+91 90289 08958) | `index.html` → the floating `.whatsapp-fab` link and the WhatsApp row in `#contact` (`https://wa.me/919028908958`, country code + number, no `+` or spaces) |
-| Time zone & opening hours for the live clock | `src/js/main.js` → `SCHOOL_TIME_ZONE`, `OPENING_HOURS` |
+| School name | `index.html` (`KAILAS GIRI` wordmark, nav, footer, `<title>`, JSON-LD), `assets/img/favicon.svg`, 3D roof sign in `src/js/scene.js` |
+| Address, phone numbers, hours | `index.html` (menu, FAQ, contact section, footer, JSON-LD in `<head>`) |
+| WhatsApp number (+91 90289 08958) | `index.html` → the floating `.whatsapp-fab` link, the WhatsApp row in `#contact` and the footer (`https://wa.me/919028908958`, country code + number, no `+` or spaces) |
+| Time zone & opening hours for the live clock | `src/js/main.js` → `SCHOOL_TIME_ZONE` (`Asia/Kolkata`), `OPENING_HOURS` (Mon–Sat 10:00–20:00) |
 | Courses | `index.html` → the `role="tab"` buttons in `#courses` (each carries its details as `data-*` attributes) |
-| Packages & prices | `index.html` → `#pricing` (automatic prices in `data-automatic`) |
-| Instructors, reviews, stats | `index.html` → `#instructors`, `#quotes`, `data-count` stats |
+| Branches | `index.html` → `#branches` rows (and the "Preferred branch" options in the form) |
+| Rating & review link | `index.html` → `#reviews` card and the "At a glance" stats (Justdial 4.3 / 74 reviews, check before publishing) |
+| Map | `index.html` → the `.map` iframe and "Open in Google Maps" link in `#contact` |
 | Booking form submission | `src/js/main.js` → `initForm()`: replace the simulated delay with a `fetch` to your backend or form service |
 | Colours, type scale, radii | `src/css/input.css` `@theme` block (mirrors `design-system/DESIGN.md`) |
 

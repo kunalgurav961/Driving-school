@@ -1,6 +1,6 @@
 # Implementation notes
 
-How [`DESIGN.md`](DESIGN.md) (the style reference) is applied to the Apex Driving Academy site.
+How [`DESIGN.md`](DESIGN.md) (the style reference) is applied to the Kailas Giri Driving School site.
 `DESIGN.md` is the source of truth. This file records the mapping and the few deliberate adaptations.
 
 ## Tokens
@@ -24,15 +24,15 @@ That stops them overriding Tailwind's numeric spacing scale, where `p-24` must s
 | Reference component | Where |
 |---------------------|-------|
 | Top navigation bar | `<header>`: wordmark · local time and open status · comma-separated links · 8px ambient dot (filled = open, hollow = closed) |
-| Hero display wordmark | `#top` h1: `APEX™` at `text-display-xl` (211px, weight 700, -0.057em) |
-| Floating showcase card | Yellow "98% pass rate" card, absolutely positioned top-right of the hero |
+| Hero display wordmark | `#top` h1: `KAILAS / GIRI` on two lines at 211px (weight 700, -0.057em), capped at 24vw so it fits phones |
+| Floating showcase card | Yellow "40 years on NDA Road" card, absolutely positioned top-right of the hero on wide screens |
 | Tagline section + scroll indicator | 19px statement (max 480px), underline link, `(Scroll)` |
 | Project showcase card (full-bleed) | Three.js night-drive card and the blue-to-purple ratings card: 9.6px radius, centred white display type, white pill |
 | Service block + service list display | `#courses`: Ink square media block with course details, and a stacked 55px list (selected = Ink, others = Steel) built as accessible vertical tabs |
 | Pill tag / button | `.pill`, `.pill-outline`, `.pill-tag`, `.pill-toggle`, `.pill-option` |
 | Underline text link | `.u-link` (the system's CTA; underline disappears on hover) |
 | Faint Ash cards | The six Approach cards |
-| Ink block surface | Course media block and the instructor cursor-preview card |
+| Ink block surface | Course media block and the branch cursor-preview card |
 
 ## Deliberate adaptations
 
