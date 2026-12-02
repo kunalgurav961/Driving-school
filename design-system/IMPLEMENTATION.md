@@ -49,7 +49,11 @@ That stops them overriding Tailwind's numeric spacing scale, where `p-24` must s
 5. **Motion:** the reference describes a static art book. Motion stays quiet: type reveals, a pinned
    horizontal process track, cursor-follow preview and subtle springs, all disabled under
    `prefers-reduced-motion`.
-6. **Previous styles removed:** the earlier amber "night road" theme and neumorphic soft UI were replaced.
+6. **WhatsApp button:** the reference has no icons, but a WhatsApp glyph (Simple Icons, CC0) was requested
+   for the chat button. To stay inside the system it is a monochrome Ink pill (white icon disc + number),
+   not WhatsApp green. A 1px light edge keeps it legible over dark showcase cards, and keyboard focus
+   inverts it to Paper.
+7. **Previous styles removed:** the earlier amber "night road" theme and neumorphic soft UI were replaced.
    Neumorphism depends on drop shadows, which the reference forbids.
 
 ## Showcase content (the only place colour appears)

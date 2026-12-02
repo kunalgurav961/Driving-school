@@ -80,7 +80,8 @@ function heroIntro() {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from(split.chars, { yPercent: 108, duration: 1.5, stagger: 0.08 }, 0.05)
       .fromTo('[data-hero-fade]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.45)
-      .fromTo('[data-hero-card]', { autoAlpha: 0, y: 48, rotate: -4 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 1.3 }, 0.6);
+      .fromTo('[data-hero-card]', { autoAlpha: 0, y: 48, rotate: -4 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 1.3 }, 0.6)
+      .fromTo('[data-whatsapp]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, clearProps: 'transform' }, 1.1);
   };
 
   // Split once the web font is ready so line metrics are correct (cap the wait).
@@ -162,7 +163,7 @@ function initScrollProgress() {
 
 function initPress() {
   if (reduceMotion) return;
-  press('.pill, .pill-option span', (el) => {
+  press('.pill, .pill-option span, .whatsapp-fab', (el) => {
     animate(el, { scale: 0.96 }, { type: 'spring', stiffness: 700, damping: 30 });
     return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 20 });
   });

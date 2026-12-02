@@ -345,6 +345,54 @@
   #drive-canvas.is-ready { opacity: 1; }
 
   .preview-card { will-change: transform, opacity; }
+
+  /* WhatsApp chat — an Ink pill (monochrome, per the design system) fixed bottom-right.
+     The 1px light edge keeps it readable when it floats over the dark showcase cards. */
+  .whatsapp-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 7px 18px 7px 7px;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 17px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  @media (width >= 40rem) {
+    .whatsapp-fab { right: 24px; bottom: 24px; }
+  }
+  .whatsapp-fab-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .whatsapp-fab:hover .whatsapp-fab-label {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.22em;
+  }
+  /* Keyboard focus inverts the pill so it is visible over light and dark sections */
+  .whatsapp-fab:focus-visible {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .whatsapp-fab:focus-visible .whatsapp-fab-icon { background: var(--color-ink); color: var(--color-paper); }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -353,5 +401,6 @@
 .motion-ready [data-reveal],
 .motion-ready [data-reveal-group] > *,
 .motion-ready [data-hero-fade],
-.motion-ready [data-hero-card] { opacity: 0; }
+.motion-ready [data-hero-card],
+.motion-ready [data-whatsapp] { opacity: 0; }
 .motion-ready [data-hero-title] { visibility: hidden; }

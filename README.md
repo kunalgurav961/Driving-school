@@ -72,6 +72,7 @@ All business details are **placeholders**. Replace them before going live:
 |------|-------|
 | Brand name | `index.html` (`APEX` wordmark, nav, footer), `assets/img/favicon.svg` |
 | Phone, email, address, hours | `index.html` (menu, contact section, footer, JSON-LD in `<head>`) |
+| WhatsApp number (+91 90289 08958) | `index.html` → the floating `.whatsapp-fab` link and the WhatsApp row in `#contact` (`https://wa.me/919028908958`, country code + number, no `+` or spaces) |
 | Time zone & opening hours for the live clock | `src/js/main.js` → `SCHOOL_TIME_ZONE`, `OPENING_HOURS` |
 | Courses | `index.html` → the `role="tab"` buttons in `#courses` (each carries its details as `data-*` attributes) |
 | Packages & prices | `index.html` → `#pricing` (automatic prices in `data-automatic`) |

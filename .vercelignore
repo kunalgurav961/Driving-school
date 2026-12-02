@@ -1,0 +1,9 @@
+# Deploy only the static site: index.html + assets/ (built files are committed,
+# so Vercel serves them as-is with no install or build step).
+node_modules
+src
+design-system
+package.json
+package-lock.json
+README.md
+.gitignore
