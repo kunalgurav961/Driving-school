@@ -63,8 +63,7 @@
           <li><a class="nav-link" href="#approach">Approach</a><span aria-hidden="true">,&nbsp;</span></li>
           <li><a class="nav-link" href="#branches">Branches</a><span aria-hidden="true">,&nbsp;</span></li>
           <li><a class="nav-link" href="#reviews">Reviews</a><span aria-hidden="true">,&nbsp;</span></li>
-          <li><a class="nav-link" href="#contact">Contact</a><span aria-hidden="true">,&nbsp;</span></li>
-          <li><a class="nav-link" href="admin-dashboard.html">Admin</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </nav>
       <span class="dot" data-status-dot aria-hidden="true"></span>
@@ -87,7 +86,6 @@
           <li class="border-b border-ink" data-menu-item><a href="#branches" class="block py-[12px] text-heading-lg font-bold">Branches</a></li>
           <li class="border-b border-ink" data-menu-item><a href="#reviews" class="block py-[12px] text-heading-lg font-bold">Reviews</a></li>
           <li class="border-b border-ink" data-menu-item><a href="#contact" class="block py-[12px] text-heading-lg font-bold">Contact</a></li>
-          <li class="border-b border-ink" data-menu-item><a href="admin-dashboard.html" class="block py-[12px] text-heading-lg font-bold">Admin</a></li>
         </ul>
         <div class="flex flex-wrap items-center justify-between gap-[23px]" data-menu-item>
           <a href="tel:+918888637111" class="u-link">Call +91 88886 37111</a>
@@ -505,13 +503,13 @@
       <ul class="lg:text-right">
         <li><a href="https://www.facebook.com/p/Kailas-giri-driving-school-100083490670618/" class="nav-link" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://wa.me/919028908958" class="nav-link" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="admin-dashboard.html" class="nav-link">Admin dashboard</a></li>
         <li><a href="#top" class="nav-link">Back to top</a></li>
       </ul>
     </div>
     <p class="footer-mark mt-[96px]" aria-hidden="true">KAILAS GIRI</p>
     <div class="mt-[24px] flex flex-wrap justify-between gap-[23px]">
-      <p>&copy; <span data-year>2026</span> Kailas Giri Driving School</p>
+      <!-- Secret admin entry: the © symbol opens the admin dashboard (looks like plain text) -->
+      <p><a href="admin-dashboard.html" class="secret-link" aria-label="Admin dashboard">&copy;</a> <span data-year>2026</span> Kailas Giri Driving School</p>
       <p>Pune <time data-clock-time></time></p>
     </div>
   </footer>

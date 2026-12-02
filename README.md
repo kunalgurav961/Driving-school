@@ -31,8 +31,10 @@ few deliberate adaptations are in [`design-system/IMPLEMENTATION.md`](design-sys
   accordion, mobile menu, WhatsApp button and spring press/magnetic pills.
 - **Live details:** the nav shows the current time in Pune (IST) and an "Open now / Closed now" status, mirrored
   by the 8px dot.
-- **Admin dashboard (demo)** — [`admin-dashboard.html`](admin-dashboard.html), linked from the site's nav and
-  footer: overview stats (students, fees collected and pending, students with fees remaining, fully paid,
+- **Admin dashboard (demo)** — [`admin-dashboard.html`](admin-dashboard.html). There is no visible link on
+  the site: the **© symbol in the footer's copyright line is a secret button** that opens it (it looks like
+  plain text). This only hides the entry point; anyone with the URL can still open the page, so a live version
+  needs a login. Features: overview stats (students, fees collected and pending, students with fees remaining, fully paid,
   collection rate), add students, collect fees, recent payments, search and filters, and a **"Send fee
   reminder"** button. Data is saved in the browser (localStorage) and starts with sample students. Reminders to
   sample students are simulated; for students you add, "Remind" opens WhatsApp with the message ready. A live

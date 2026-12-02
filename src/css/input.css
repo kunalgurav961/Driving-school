@@ -487,6 +487,17 @@
   .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
   button.pill:disabled { opacity: 0.4; }
+
+  /* Secret admin entry in the footer: styled exactly like the surrounding text, with an
+     enlarged (invisible) tap area so it's easy to hit on a phone without shifting layout */
+  .secret-link {
+    display: inline-block;
+    padding: 10px;
+    margin: -10px;
+    color: inherit;
+    text-decoration: none;
+    cursor: text;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
