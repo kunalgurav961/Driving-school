@@ -183,29 +183,33 @@
     <section id="courses" class="page" aria-labelledby="courses-title">
       <div class="label-row"><h2 id="courses-title" class="font-normal">Courses</h2><span>(02)</span></div>
 
-      <div class="mt-[58px] grid gap-[58px] lg:grid-cols-12 lg:gap-[23px]">
-        <!-- Service block: media + text -->
-        <div class="order-2 lg:order-1 lg:col-span-4 xl:col-span-3">
-          <div class="relative aspect-square w-[220px] overflow-hidden rounded-small bg-ink text-paper" aria-hidden="true">
-            <span class="road animate-road"></span>
-            <span class="absolute left-[16px] top-[12px]" data-course-count>01 / 06</span>
-            <span class="absolute bottom-[12px] left-[16px] text-heading font-bold" data-course-stat>30h</span>
+      <div class="mt-[58px] grid gap-[40px] lg:grid-cols-12 lg:gap-[23px]">
+        <!-- Service block: media + text. Phones: compact thumbnail beside the course name; desktop: 220px Ink block above. -->
+        <div id="course-panel" class="order-2 scroll-mb-[96px] lg:order-1 lg:col-span-4 xl:col-span-3" role="tabpanel" aria-labelledby="tab-beginner" tabindex="0" data-course-panel>
+          <div class="flex items-end gap-[16px] lg:block">
+            <div class="relative aspect-square w-[96px] shrink-0 overflow-hidden rounded-small bg-ink text-paper lg:w-[220px]" aria-hidden="true">
+              <span class="road animate-road left-[78%] lg:left-1/2"></span>
+              <span class="absolute left-[16px] top-[12px] hidden lg:block" data-course-count>01 / 06</span>
+              <span class="absolute bottom-[10px] left-[10px] text-[24px] font-bold leading-none lg:bottom-[16px] lg:left-[16px] lg:text-heading" data-course-stat>30h</span>
+            </div>
+            <div class="min-w-0 lg:mt-[23px]">
+              <p class="lg:hidden" data-course-count>01 / 06</p>
+              <p class="text-subheading font-bold leading-[1.3] lg:text-body-sm lg:leading-[1.5]" data-course-name>Beginner Complete</p>
+            </div>
           </div>
-          <div id="course-panel" class="mt-[23px] max-w-[300px]" role="tabpanel" aria-labelledby="tab-beginner" tabindex="0" data-course-panel>
-            <p class="font-bold" data-course-name>Beginner Complete</p>
-            <p class="mt-[8px]" data-course-desc>From your very first time behind the wheel to test-ready: controls, traffic rules, parking and confident city driving.</p>
-            <dl class="mt-[23px] border-t border-ink">
-              <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Duration</dt><dd data-course-duration>6&ndash;10 weeks</dd></div>
-              <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Lessons</dt><dd data-course-lessons>30 hours</dd></div>
-              <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Car</dt><dd data-course-car>Manual or automatic</dd></div>
-              <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>From</dt><dd data-course-price>$899</dd></div>
-            </dl>
-            <a href="#contact" class="u-link mt-[23px] inline-block" data-course-book data-course="Beginner Complete">Book Beginner Complete</a>
-          </div>
+          <p class="mt-[16px] max-w-[480px] lg:mt-[8px] lg:max-w-[300px]" data-course-desc>From your very first time behind the wheel to test-ready: controls, traffic rules, parking and confident city driving.</p>
+          <dl class="mt-[23px] max-w-[480px] border-t border-ink lg:max-w-[300px]">
+            <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Duration</dt><dd class="text-right" data-course-duration>6&ndash;10 weeks</dd></div>
+            <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Lessons</dt><dd class="text-right" data-course-lessons>30 hours</dd></div>
+            <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>Car</dt><dd class="text-right" data-course-car>Manual or automatic</dd></div>
+            <div class="flex justify-between gap-[23px] border-b border-ink py-[8px]"><dt>From</dt><dd class="text-right" data-course-price>$899</dd></div>
+          </dl>
+          <a href="#contact" class="u-link mt-[23px] inline-block" data-course-book data-course="Beginner Complete">Book Beginner Complete</a>
         </div>
 
         <!-- Service list display -->
         <div class="order-1 lg:order-2 lg:col-span-8 xl:col-span-9">
+          <p class="mb-[12px] lg:hidden">Tap a course to see its details.</p>
           <div class="flex flex-col items-start" role="tablist" aria-orientation="vertical" aria-label="Courses">
             <button type="button" role="tab" id="tab-beginner" class="service-item" aria-selected="true" aria-controls="course-panel"
               data-name="Beginner Complete" data-stat="30h" data-duration="6&ndash;10 weeks" data-lessons="30 hours" data-car="Manual or automatic" data-from="$899"

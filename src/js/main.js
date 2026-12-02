@@ -260,11 +260,21 @@ function initCourses() {
     car: $('[data-course-car]'),
     price: $('[data-course-price]'),
     stat: $('[data-course-stat]'),
-    count: $('[data-course-count]'),
+    counts: $$('[data-course-count]'),
     book: $('[data-course-book]'),
   };
+  const desktop = window.matchMedia('(min-width: 1024px)');
   let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
   let hoverTimer;
+
+  // Phones: the details sit below the list, so bring them into view after a tap.
+  const revealPanel = () => {
+    if (desktop.matches) return;
+    const r = panel.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 96) {
+      panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  };
 
   const apply = (tab, i) => {
     const d = tab.dataset;
@@ -275,7 +285,7 @@ function initCourses() {
     out.car.textContent = d.car;
     out.price.textContent = d.from;
     out.stat.textContent = d.stat;
-    out.count.textContent = `${pad(i + 1)} / ${pad(tabs.length)}`;
+    out.counts.forEach((el) => { el.textContent = `${pad(i + 1)} / ${pad(tabs.length)}`; });
     out.book.textContent = `Book ${d.name}`;
     out.book.dataset.course = d.name;
   };
@@ -290,16 +300,18 @@ function initCourses() {
     panel.setAttribute('aria-labelledby', tabs[i].id);
     if (focus) tabs[i].focus();
 
-    const targets = [panel, out.stat];
     if (reduceMotion) { apply(tabs[i], i); return; }
-    animate(targets, { opacity: 0, y: 6 }, { duration: 0.14 }).then(() => {
+    animate(panel, { opacity: 0, y: 6 }, { duration: 0.14 }).then(() => {
       apply(tabs[i], i);
-      animate(targets, { opacity: [0, 1], y: [10, 0] }, { duration: 0.45, ease: EASE });
+      animate(panel, { opacity: [0, 1], y: [10, 0] }, { duration: 0.45, ease: EASE });
     });
   };
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('click', () => {
+      select(i);
+      revealPanel();
+    });
     tab.addEventListener('keydown', (e) => {
       const n = tabs.length;
       const map = { ArrowDown: (i + 1) % n, ArrowRight: (i + 1) % n, ArrowUp: (i - 1 + n) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 };
@@ -590,6 +602,28 @@ function initForm() {
 }
 
 /* -------------------------------------------------------------------------- */
+/* WhatsApp button: full number near the top, icon-only while reading (phones) */
+/* -------------------------------------------------------------------------- */
+function initWhatsApp() {
+  const fab = $('[data-whatsapp]');
+  if (!fab) return;
+  const phone = window.matchMedia('(max-width: 639.98px)');
+  let ticking = false;
+  const update = () => {
+    fab.classList.toggle('is-compact', phone.matches && window.scrollY > 160);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  phone.addEventListener('change', update);
+  update();
+}
+
+/* -------------------------------------------------------------------------- */
 /* Boot                                                                        */
 /* -------------------------------------------------------------------------- */
 function boot() {
@@ -614,6 +648,7 @@ function boot() {
   initQuotes();
   initFaq();
   initForm();
+  initWhatsApp();
   heroIntro();
 
   window.addEventListener('load', () => ScrollTrigger.refresh());

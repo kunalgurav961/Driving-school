@@ -365,11 +365,26 @@
     font-size: 17px;
     line-height: 1;
     white-space: nowrap;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease,
+      padding 450ms var(--ease-out-expo), gap 450ms var(--ease-out-expo);
   }
   @media (width >= 40rem) {
     .whatsapp-fab { right: 24px; bottom: 24px; }
   }
+  .whatsapp-fab-label {
+    display: inline-block;
+    max-width: 10em;
+    overflow: hidden;
+    transition: max-width 450ms var(--ease-out-expo), opacity 250ms ease;
+  }
+  /* Phones: collapses to a 54px icon button once you scroll into the content */
+  .whatsapp-fab.is-compact { padding: 7px; gap: 0; }
+  .whatsapp-fab.is-compact .whatsapp-fab-label { max-width: 0; opacity: 0; }
+  /* Compact = plain Ink circle with a white glyph (no inner disc) */
+  .whatsapp-fab.is-compact .whatsapp-fab-icon { background: transparent; color: var(--color-paper); }
+  .whatsapp-fab-icon svg { width: 20px; height: 20px; transition: width 300ms ease, height 300ms ease; }
+  .whatsapp-fab.is-compact .whatsapp-fab-icon svg { width: 26px; height: 26px; }
+  .whatsapp-fab.is-compact:focus-visible .whatsapp-fab-icon { color: var(--color-ink); }
   .whatsapp-fab-icon {
     display: grid;
     place-items: center;
