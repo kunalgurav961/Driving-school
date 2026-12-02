@@ -37,6 +37,13 @@ npm run dev      # builds, watches CSS + JS, serves at http://localhost:5173
 npm run build    # production build → assets/css/styles.css, assets/js/main.js, assets/js/scene.js
 ```
 
+### Building on Android / mobile editors
+
+JavaScript is bundled with **`esbuild-wasm`**, the WebAssembly build of esbuild, so the build runs anywhere
+Node.js runs. That includes Android, Termux and mobile VS Code apps that can't execute native binaries. It
+produces byte-identical output to native esbuild. Run the build commands in a terminal: the esbuild-wasm CLI
+crashes if its output is redirected to a file (`npm run build > log.txt`), but piping (`| tee log.txt`) is fine.
+
 ## Project structure
 
 ```
@@ -77,6 +84,6 @@ After editing anything in `src/`, run `npm run build`. Tailwind only generates c
 | GSAP (ScrollTrigger, SplitText, Flip, MotionPath, DrawSVG) | 3.15.1 |
 | Motion (formerly Framer Motion) | 14.14.0 |
 | Three.js | 0.187.0 |
-| esbuild | 0.28.2 |
+| esbuild-wasm (WebAssembly build of esbuild) | 0.28.2 |
 
 Fonts: Outfit (headings) and Work Sans (body) from Google Fonts.
